@@ -1,4 +1,4 @@
-# Messaging Protocols - MQTT openHAB
+# Messaging Protocols - MQTT openHAB AWS IoT
 ## MQTT
 * About
  * MQTT (Message Queue Telemetry Transport - comes from IBM's MQ product line) on top of TCP/IP
@@ -21,8 +21,13 @@
 * Installation
 * Useful Links
  * [MQTT Official](http://mqtt.org/)
+
 ## openHAB
 * Installation
 
 * Useful Links
  * [openHAB Official](http://www.openhab.org/)
+
+## AWS IoT
+* 
+* [http://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html#aws-iot-create-rule]
