@@ -14,7 +14,7 @@
 
     update<key-id> <authorization-token>
 ```
-* OpenStack Key Manager Architecture
+* [OpenStack Key Manager](https://wiki.openstack.org/wiki/KeyManager) Architecture
 ![Key Manager](https://wiki.openstack.org/w/images/a/aa/Key-manager.JPG)
 ![Key Creation and Storage](https://wiki.openstack.org/w/images/f/f7/Service_KeyManager_Internals.JPG)
 ![Key Encryption Flow](https://wiki.openstack.org/w/images/f/fc/Key-manager-put-example.JPG)
