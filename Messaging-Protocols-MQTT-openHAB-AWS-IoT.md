@@ -29,6 +29,7 @@
  * [openHAB Official](http://www.openhab.org/)
 
 ## AWS IoT
+* [Reference Link](http://docs.aws.amazon.com/iot)
 * Free Tier: AWS Free Tier includes 250,000 free messages (published or delivered) per month, for 12 months
 * AWS IoT Architecture
  * Device SDK: provides an SDK to help you easily and quickly connect your hardware device or your mobile application
@@ -106,3 +107,76 @@ $ aws iam create-policy --policy-name my-iot-policy --policy-document file://my-
 ```sh
 $ aws iam attach-role-policy --role-name my-iot-role --policy-arn "arn:aws:iam::123456789012:policy/my-iot-policy"
 ```
+* Creating a Rule
+ * [SQL Reference](http://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html#aws-iot-sql-reference)
+```
+Rule name: name of the rule
+Optional description: purpose of the rule
+SQL statement: simplified SQL syntax to filter messages on MQTT topic and push the data to elsewhere
+One or more actions: the actions AWS IoT takes when executing the rule
+```
+ * AWS CLI rule creation:
+```sh
+$ aws iot create-topic-rule --rule-name my-rule --topic-rule-payload file://my-rule.json
+```
+```
+{
+  "sql": "SELECT * FROM 'iot/test'",
+  "ruleDisabled": false,
+  "actions": [{
+      "dynamoDB": {
+          "tableName": "my-dynamodb-table",
+          "roleArn": "arn:aws:iam::123456789012:role/my-iot-role",
+          "hashKeyField": "topic",
+          "hashKeyValue": "${topic(3)}",
+          "rangeKeyField": "timestamp",
+          "rangeKeyValue": "${timestamp()}"
+      }
+  }]
+}
+```
+```
+{
+  "sql": "expression",
+  "ruleDisabled": false,
+  "actions": [{
+      "lambda": {
+          "functionArn": "arn:aws:lambda:us-west-2:123456789012:function:my-lambda-function"
+      }
+  }]
+}
+```
+```
+{
+  "sql": "expression",
+  "ruleDisabled": false,
+  "actions": [{
+      "sns": {
+          "targetArn": "arn:aws:sns:us-west-2:123456789012:my-sns-topic",
+          "roleArn": "arn:aws:iam::123456789012:role/my-iot-role"
+      }
+  }]
+}
+```
+```
+{
+  "sql": "expression",
+  "ruleDisabled": false,
+  "actions": [{
+      "republish": {
+          "topic": "my-mqtt-topic",
+          "roleArn": "arn:aws:iam::123456789012:role/my-iot-role"
+      }
+  }]
+}
+```
+ * list rules:
+```sh
+$ aws iot list-topic-rules
+$ aws iot get-topic-rule --rule-name my-rule
+```
+ * deleting a rule (AWS CLI):
+```sh
+$ aws iot delete-topic-rule --rule-name my-rule
+```
+![About AWS IoT (media reference link)](https://tctechcrunch2011.files.wordpress.com/2015/10/dsc01848.jpg?w=1024&h=680)
