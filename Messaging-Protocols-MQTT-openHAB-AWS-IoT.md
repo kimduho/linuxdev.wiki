@@ -12,8 +12,12 @@
 * MQTT Specification
  * MQTT v3.1.1 - OASIS Standard ([pdf](http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.pdf))
  * MQTT-SN v1.2 - Sensor Networks ([pdf](http://mqtt.org/new/wp-content/uploads/2009/06/MQTT-SN_spec_v1.2.pdf))
-* MQTT Brokers
+* MQTT Server (/or Brokers): [links](https://github.com/mqtt/mqtt.github.io/wiki/servers)
  * [Mosquitto](http://mosquitto.org/)
+ * [HiveMQ](http://www.hivemq.com/)
+ * [RabbitMQ + MQTT Plugin](http://rabbitmq.com/), [MQTT Plugin](http://www.rabbitmq.com/blog/2012/09/12/mqtt-adapter/)
+* MQTT Client
+ * [Eclipse Paho](http://www.eclipse.org/paho/), [Paho Client Example](https://eclipse.org/paho/clients/python/), [Paho-MQTT 1.1 document](https://pypi.python.org/pypi/paho-mqtt/1.1)
 * MQTT Applications
  * Facebook Messenger
  * Amazon IoT (Oct 8, 2015): [link](https://aws.amazon.com/ko/iot/)
